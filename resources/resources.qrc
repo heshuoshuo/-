@@ -1,0 +1,13 @@
+<RCC>
+    <qresource prefix="/">
+        <file>animations/idle.gif</file>
+        <file>animations/thinking.gif</file>
+        <file>animations/thinking_to_result.png</file>
+        <file>animations/output_answer.gif</file>
+        <file>animations/music_listening.gif</file>
+        <file>animations/weather_output.gif</file>
+    </qresource>
+    <qresource prefix="/styles">
+        <file>styles/main.qss</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,18 @@
+CompileFlags:
+  Add:
+    - -isystem
+    - C:/Windows Kits/10/Include/10.0.26100.0/ucrt
+    - -isystem
+    - D:/vs2022/VC/Tools/MSVC/14.44.35207/include
+    - -isystem
+    - D:/vs2022/VC/Tools/MSVC/14.44.35207/ATLMFC/include
+    - -isystem
+    - D:/vs2022/VC/Auxiliary/VS/include
+    - -isystem
+    - D:/Qtt/Qt/6.11.1/msvc2022_64/include
+    - -isystem
+    - D:/Qtt/Qt/6.11.1/msvc2022_64/include/QtWidgets
+    - -isystem
+    - D:/Qtt/Qt/6.11.1/msvc2022_64/include/QtGui
+    - -isystem
+    - D:/Qtt/Qt/6.11.1/msvc2022_64/include/QtCore
