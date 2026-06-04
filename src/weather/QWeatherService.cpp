@@ -7,12 +7,7 @@
 #include <QUrlQuery>
 
 QWeatherService::QWeatherService(QObject *parent)
-    : WeatherService(parent)
-    , m_networkManager(new QNetworkAccessManager(this))
-{
-}
-
-QWeatherService::~QWeatherService()
+    : HttpWeatherService(parent)
 {
 }
 
@@ -64,7 +59,6 @@ void QWeatherService::geocodeAndFetch(const QString &city, const QString &type)
     }
 
     // 两级查找策略：先通过GeoAPI将城市名转为locationId，再用locationId查询天气
-    // 若GeoAPI失败则降级到wttr.in备用方案
     QUrl url("https://geoapi.qweather.com/v2/city/lookup");
     QUrlQuery query;
     query.addQueryItem("location", city);
@@ -73,12 +67,8 @@ void QWeatherService::geocodeAndFetch(const QString &city, const QString &type)
     url.setQuery(query);
 
     QNetworkRequest request(url);
-    QNetworkReply *reply = m_networkManager->get(request);
-
-    connect(reply, &QNetworkReply::finished, this, [this, reply, city, type]() {
-        reply->deleteLater();
-
-        // 读取响应
+    // 使用基类sendRequest发送请求
+    sendRequest(request, [this, city, type](QNetworkReply *reply) {
         QByteArray data = reply->readAll();
 
         if (reply->error() != QNetworkReply::NoError) {
@@ -132,11 +122,7 @@ void QWeatherService::fetchWeather(const QString &locationId, const QString &typ
     url.setQuery(query);
 
     QNetworkRequest request(url);
-    QNetworkReply *reply = m_networkManager->get(request);
-
-    connect(reply, &QNetworkReply::finished, this, [this, reply, type, cityName]() {
-        reply->deleteLater();
-
+    sendRequest(request, [this, type, cityName](QNetworkReply *reply) {
         QByteArray data = reply->readAll();
 
         if (reply->error() != QNetworkReply::NoError) {
@@ -179,11 +165,8 @@ void QWeatherService::fetchWeatherByCityName(const QString &city, const QString 
     QUrl url("https://wttr.in/" + city + "?format=j1&lang=zh");
     QNetworkRequest request(url);
     request.setRawHeader("User-Agent", "curl/7.64.1");
-    QNetworkReply *reply = m_networkManager->get(request);
 
-    connect(reply, &QNetworkReply::finished, this, [this, reply, city, type]() {
-        reply->deleteLater();
-
+    sendRequest(request, [this, city, type](QNetworkReply *reply) {
         if (reply->error() != QNetworkReply::NoError) {
             emit errorOccurred("天气查询失败: " + reply->errorString());
             return;

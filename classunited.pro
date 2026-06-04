@@ -10,7 +10,16 @@ HEADERS += \
     src/core/AppConfig.h \
     src/core/ChatHistory.h \
     src/core/MessageParser.h \
-    src/core/TTSService.h \
+    src/core/TTSProvider.h \
+    src/core/HttpTTSProvider.h \
+    src/core/SuolTTSProvider.h \
+    src/core/MockTTSProvider.h \
+    src/core/TTSProviderFactory.h \
+    src/core/STTService.h \
+    src/core/HttpSTTService.h \
+    src/core/BaiduSTTService.h \
+    src/core/MockSTTService.h \
+    src/core/STTServiceFactory.h \
     src/core/FunctionCallHandler.h \
     src/ai/AIClient.h \
     src/ai/OpenAICompatibleClient.h \
@@ -29,13 +38,17 @@ HEADERS += \
     src/ui/SettingsWidget.h \
     src/ui/StyleManager.h \
     src/music/MusicService.h \
+    src/music/HttpMusicService.h \
     src/music/MockMusicService.h \
+    src/music/NeteaseMusicService.h \
     src/music/SuolMusicService.h \
     src/music/MusicPlayer.h \
     src/music/MusicTrack.h \
     src/music/MusicServiceFactory.h \
     src/weather/WeatherService.h \
+    src/weather/HttpWeatherService.h \
     src/weather/QWeatherService.h \
+    src/weather/MockWeatherService.h \
     src/weather/WeatherData.h \
     src/weather/GeoLocation.h \
     src/weather/WeatherServiceFactory.h \
@@ -49,7 +62,14 @@ SOURCES += \
     src/core/AppConfig.cpp \
     src/core/ChatHistory.cpp \
     src/core/MessageParser.cpp \
-    src/core/TTSService.cpp \
+    src/core/HttpTTSProvider.cpp \
+    src/core/SuolTTSProvider.cpp \
+    src/core/MockTTSProvider.cpp \
+    src/core/TTSProviderFactory.cpp \
+    src/core/HttpSTTService.cpp \
+    src/core/BaiduSTTService.cpp \
+    src/core/MockSTTService.cpp \
+    src/core/STTServiceFactory.cpp \
     src/core/FunctionCallHandler.cpp \
     src/ai/AIClient.cpp \
     src/ai/OpenAICompatibleClient.cpp \
@@ -66,12 +86,16 @@ SOURCES += \
     src/ui/WeatherWidget.cpp \
     src/ui/SettingsWidget.cpp \
     src/ui/StyleManager.cpp \
+    src/music/HttpMusicService.cpp \
     src/music/MockMusicService.cpp \
+    src/music/NeteaseMusicService.cpp \
     src/music/SuolMusicService.cpp \
     src/music/MusicPlayer.cpp \
     src/music/MusicTrack.cpp \
     src/music/MusicServiceFactory.cpp \
+    src/weather/HttpWeatherService.cpp \
     src/weather/QWeatherService.cpp \
+    src/weather/MockWeatherService.cpp \
     src/weather/WeatherData.cpp \
     src/weather/GeoLocation.cpp \
     src/weather/WeatherServiceFactory.cpp \

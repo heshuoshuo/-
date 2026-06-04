@@ -1,6 +1,7 @@
 #include "MusicServiceFactory.h"
 #include "MusicService.h"
 #include "SuolMusicService.h"
+#include "NeteaseMusicService.h"
 #include "MockMusicService.h"
 #include "Logger.h"
 
@@ -10,7 +11,10 @@ MusicService* MusicServiceFactory::createService(const QString &provider,
 {
     MusicService *service = nullptr;
 
-    if (provider == "Mock") {
+    if (provider == "Netease") {
+        service = new NeteaseMusicService(parent);
+        Logger::instance()->info("MusicServiceFactory", "创建网易云音乐服务");
+    } else if (provider == "Mock") {
         service = new MockMusicService(parent);
         Logger::instance()->info("MusicServiceFactory", "创建模拟音乐服务");
     } else {
@@ -24,5 +28,5 @@ MusicService* MusicServiceFactory::createService(const QString &provider,
 
 QStringList MusicServiceFactory::supportedProviders()
 {
-    return {"QQ", "Mock"};
+    return {"QQ", "Netease", "Mock"};
 }

@@ -40,7 +40,14 @@
       "Bash(git init *)",
       "Bash(git add *)",
       "Bash(git commit -m ' *)",
-      "Bash(git config *)"
+      "Bash(git config *)",
+      "Bash(D:/Qtt/Qt/6.11.1/msvc2022_64/bin/qmake.exe classunited.pro -spec win32-msvc)",
+      "Bash(cmd /c \"\\\\\"C:\\\\\\\\Program Files \\(x86\\)\\\\\\\\Microsoft Visual Studio\\\\\\\\2022\\\\\\\\BuildTools\\\\\\\\VC\\\\\\\\Auxiliary\\\\\\\\Build\\\\\\\\vcvarsall.bat\\\\\" amd64 >nul 2>&1 && nmake\")",
+      "Bash(\"C:/Program Files \\(x86\\)/Microsoft Visual Studio/2022/BuildTools/VC/Auxiliary/Build/vcvarsall.bat\" amd64)",
+      "Bash(\"D:/Qtt/Qt/6.11.1/llvm-mingw_64/bin/qmake.exe\" classunited.pro -spec win32-g++)",
+      "Bash(PATH=D:/Qtt/Qt/6.11.1/llvm-mingw_64/bin:__TRACKED_VAR__ mingw32-make -j4)",
+      "Bash(\"D:/Qtt/Qt/6.11.1/llvm-mingw_64/bin/clang++.exe\" -fsyntax-only -std=c++17 -I\"D:/Qtt/Qt/6.11.1/llvm-mingw_64/include\" -I\"D:/Qtt/Qt/6.11.1/llvm-mingw_64/include/QtCore\" -I\"D:/Qtt/Qt/6.11.1/llvm-mingw_64/include/QtWidgets\" -I\"D:/Qtt/Qt/6.11.1/llvm-mingw_64/include/QtNetwork\" -I\"D:/Qtt/Qt/6.11.1/llvm-mingw_64/include/QtMultimedia\" -I\"D:/Qtt/Qt/6.11.1/llvm-mingw_64/include/QtGui\" -Isrc/core -Isrc/ai -Isrc/music -Isrc/weather -Isrc/utils -Isrc/animation -Isrc/ui src/core/TTSProvider.h)",
+      "Bash(/d/mingw64/bin/g++.exe -fsyntax-only -std=c++17 -I\"D:/Qtt/Qt/6.11.1/llvm-mingw_64/include\" -I\"D:/Qtt/Qt/6.11.1/llvm-mingw_64/include/QtCore\" -I\"D:/Qtt/Qt/6.11.1/llvm-mingw_64/include/QtWidgets\" -I\"D:/Qtt/Qt/6.11.1/llvm-mingw_64/include/QtNetwork\" -I\"D:/Qtt/Qt/6.11.1/llvm-mingw_64/include/QtMultimedia\" -I\"D:/Qtt/Qt/6.11.1/llvm-mingw_64/include/QtGui\" -Isrc/core -Isrc/ai -Isrc/music -Isrc/weather -Isrc/utils -Isrc/animation -Isrc/ui src/core/TTSProvider.h)"
     ]
   }
 }

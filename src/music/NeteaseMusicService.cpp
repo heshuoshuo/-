@@ -8,11 +8,8 @@
 #include <QUrlQuery>
 
 NeteaseMusicService::NeteaseMusicService(QObject *parent)
-    : MusicService(parent)
-    , m_networkManager(new QNetworkAccessManager(this))
+    : HttpMusicService(parent)
 {
-    connect(m_networkManager, &QNetworkAccessManager::finished,
-            this, &NeteaseMusicService::onSearchReply);
 }
 
 void NeteaseMusicService::search(const QString &keyword, int limit)
@@ -30,7 +27,7 @@ void NeteaseMusicService::search(const QString &keyword, int limit)
     params.addQueryItem("limit", QString::number(limit));
     params.addQueryItem("offset", "0");
 
-    m_networkManager->post(request, params.toString(QUrl::FullyEncoded).toUtf8());
+    sendPostRequest(request, params.toString(QUrl::FullyEncoded).toUtf8());
 }
 
 void NeteaseMusicService::getPlayUrl(const QString &trackId)
@@ -45,27 +42,20 @@ QString NeteaseMusicService::serviceName() const
     return "网易云音乐";
 }
 
-void NeteaseMusicService::onSearchReply(QNetworkReply *reply)
+bool NeteaseMusicService::parseReply(QNetworkReply *reply)
 {
-    reply->deleteLater();
-
-    if (reply->error() != QNetworkReply::NoError) {
-        emit errorOccurred("网络错误: " + reply->errorString());
-        return;
-    }
-
     QByteArray data = reply->readAll();
     QJsonDocument doc = QJsonDocument::fromJson(data);
     if (doc.isNull()) {
         emit errorOccurred("响应解析失败");
-        return;
+        return false;
     }
 
     QJsonObject root = doc.object();
     int code = root["code"].toInt(-1);
     if (code != 200) {
         emit errorOccurred(QString("搜索失败，错误码: %1").arg(code));
-        return;
+        return false;
     }
 
     QJsonObject result = root["result"].toObject();
@@ -106,4 +96,5 @@ void NeteaseMusicService::onSearchReply(QNetworkReply *reply)
         QString("搜索完成，%1 首").arg(tracks.size()));
 
     emit searchCompleted(tracks);
+    return true;
 }

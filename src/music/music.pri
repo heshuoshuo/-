@@ -1,5 +1,6 @@
 HEADERS += \
     $$PWD/MusicService.h \
+    $$PWD/HttpMusicService.h \
     $$PWD/MockMusicService.h \
     $$PWD/SuolMusicService.h \
     $$PWD/MusicPlayer.h \
@@ -7,6 +8,7 @@ HEADERS += \
     $$PWD/MusicServiceFactory.h
 
 SOURCES += \
+    $$PWD/HttpMusicService.cpp \
     $$PWD/MockMusicService.cpp \
     $$PWD/SuolMusicService.cpp \
     $$PWD/MusicPlayer.cpp \

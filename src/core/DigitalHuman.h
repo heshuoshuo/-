@@ -17,17 +17,19 @@ class MessageParser;
 class MusicPlayer;
 class MusicService;
 class FunctionCallHandler;
-class TTSService;
+class TTSProvider;
+class STTService;
 class WeatherService;
 
 /**
  * @brief 数字人核心协调器
  *
- * 作为系统的核心，整合AI对话、动画、音乐、天气四大模块。
+ * 作为系统的核心，整合AI对话、动画、音乐、天气、TTS、STT六大模块。
  * 通过信号槽实现模块间解耦通信。
  *
  * OOP知识点：
  * - 组合关系（has-a）：包含各模块实例
+ * - 多态：通过基类指针调用各服务，运行时动态绑定
  * - 信号槽机制：模块间解耦通信
  * - 封装：对外提供简洁接口，隐藏内部实现
  */
@@ -84,6 +86,10 @@ signals:
     /// 空气质量数据就绪
     void airQualityReady(const Weather::AirQuality &data);
 
+    // === 语音识别相关 ===
+    /// 语音识别结果就绪
+    void speechRecognized(const QString &text);
+
 public slots:
     // === 对话 ===
     void onUserMessage(const QString &message);
@@ -100,6 +106,10 @@ public slots:
     // === 天气查询 ===
     void onWeatherRequested(const QString &city);
     void onWeatherRefresh();
+
+    // === 语音识别 ===
+    void onStartListening();
+    void onStopListening();
 
 private slots:
     void onAiReply(const QString &reply);
@@ -129,8 +139,9 @@ private:
     MusicPlayer *m_musicPlayer;
     MusicService *m_musicService;
     WeatherService *m_weatherService;
-    TTSService *m_ttsService;               ///< TTS语音合成服务
-    FunctionCallHandler *m_functionCallHandler;  ///< Function Calling处理器
+    TTSProvider *m_ttsProvider;                 ///< TTS语音合成服务（多态基类指针）
+    STTService *m_sttService;                   ///< STT语音识别服务（多态基类指针）
+    FunctionCallHandler *m_functionCallHandler;
     bool m_speechEnabled;
 
     QString m_lastWeatherCity;

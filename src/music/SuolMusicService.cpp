@@ -7,12 +7,9 @@
 #include <QUrlQuery>
 
 SuolMusicService::SuolMusicService(const QString &token, QObject *parent)
-    : MusicService(parent)
-    , m_networkManager(new QNetworkAccessManager(this))
+    : HttpMusicService(parent)
     , m_token(token)
 {
-    connect(m_networkManager, &QNetworkAccessManager::finished,
-            this, &SuolMusicService::onSearchReply);
 }
 
 void SuolMusicService::search(const QString &keyword, int limit)
@@ -21,8 +18,7 @@ void SuolMusicService::search(const QString &keyword, int limit)
     m_pendingCount = 0;
     m_expectedCount = limit;
 
-    // 并发发起limit个请求，每个请求获取一首歌（API按序号返回不同歌曲）
-    // 所有响应通过同一个finished信号路由到onSearchReply，用计数器判断何时收集完毕
+    // 并发发起limit个请求，每个请求获取一首歌
     for (int i = 1; i <= limit; ++i) {
         QUrl url("https://api.suol.cc/v1/yy_sq.php");
         QUrlQuery params;
@@ -36,13 +32,12 @@ void SuolMusicService::search(const QString &keyword, int limit)
         request.setRawHeader("User-Agent",
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36");
 
-        m_networkManager->get(request);
+        sendGetRequest(request);
     }
 }
 
 void SuolMusicService::getPlayUrl(const QString &trackId)
 {
-    // 新API在搜索时已返回播放链接，这里直接查找缓存
     for (const auto &track : m_pendingResults) {
         if (track.id() == trackId) {
             emit playUrlReady(trackId, track.playUrl());
@@ -57,21 +52,9 @@ QString SuolMusicService::serviceName() const
     return "QQ音乐";
 }
 
-void SuolMusicService::onSearchReply(QNetworkReply *reply)
+bool SuolMusicService::parseReply(QNetworkReply *reply)
 {
-    reply->deleteLater();
     m_pendingCount++;
-
-    if (reply->error() != QNetworkReply::NoError) {
-        Logger::instance()->warning("SuolMusicService",
-            "请求失败: " + reply->errorString());
-        if (m_pendingCount >= m_expectedCount && !m_pendingResults.isEmpty()) {
-            emit searchCompleted(m_pendingResults);
-        } else if (m_pendingCount >= m_expectedCount) {
-            emit errorOccurred("网络错误: " + reply->errorString());
-        }
-        return;
-    }
 
     QByteArray data = reply->readAll();
     QJsonDocument doc = QJsonDocument::fromJson(data);
@@ -82,7 +65,7 @@ void SuolMusicService::onSearchReply(QNetworkReply *reply)
             else
                 emit searchCompleted(m_pendingResults);
         }
-        return;
+        return false;
     }
 
     QJsonObject root = doc.object();
@@ -96,7 +79,7 @@ void SuolMusicService::onSearchReply(QNetworkReply *reply)
             else
                 emit searchCompleted(m_pendingResults);
         }
-        return;
+        return false;
     }
 
     MusicTrack track;
@@ -116,4 +99,6 @@ void SuolMusicService::onSearchReply(QNetworkReply *reply)
     if (m_pendingCount >= m_expectedCount) {
         emit searchCompleted(m_pendingResults);
     }
+
+    return true;
 }

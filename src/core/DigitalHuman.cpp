@@ -13,7 +13,10 @@
 #include "WeatherService.h"
 #include "QWeatherService.h"
 #include "WeatherServiceFactory.h"
-#include "TTSService.h"
+#include "TTSProvider.h"
+#include "TTSProviderFactory.h"
+#include "STTService.h"
+#include "STTServiceFactory.h"
 #include "FunctionCallHandler.h"
 #include "AppConfig.h"
 #include "Logger.h"
@@ -61,8 +64,11 @@ void DigitalHuman::reloadConfig()
         qwService->setApiKey(config->weatherApiKey());
     }
 
-    // 重新配置TTS
-    m_ttsService->setToken(config->ttsToken());
+    // 重新配置TTS（通过多态基类指针调用）
+    m_ttsProvider->setToken(config->ttsToken());
+
+    // 重新配置STT（通过多态基类指针调用）
+    m_sttService->setToken(config->ttsToken());
 
     Logger::instance()->info("DigitalHuman", "配置已重新加载");
 }
@@ -77,7 +83,7 @@ void DigitalHuman::setSpeechEnabled(bool enabled)
 {
     m_speechEnabled = enabled;
     if (!enabled) {
-        m_ttsService->stop();
+        m_ttsProvider->stop();
     }
 }
 
@@ -127,9 +133,9 @@ void DigitalHuman::onAiReply(const QString &reply)
     // 动画：思考 -> 思考到结果过渡（会自动转到输出答案）
     m_animationManager->switchState(Animation::State::ThinkingToResult);
 
-    // 语音播报
+    // 语音播报（通过多态基类指针调用，运行时绑定到具体TTS实现）
     if (m_speechEnabled) {
-        m_ttsService->speak(reply);
+        m_ttsProvider->speak(reply);
     } else {
         // 没有TTS时，用定时器控制动画结束
         QTimer::singleShot(3000, this, [this]() {
@@ -221,7 +227,7 @@ void DigitalHuman::onMusicStateChanged(MusicPlayer::PlaybackState state)
     } else {
         // 音乐停止时，仅在当前是MusicListening且没有TTS播报时回到待机
         if (m_animationManager->currentState() == Animation::State::MusicListening
-            && !m_ttsService->isSpeaking()) {
+            && !m_ttsProvider->isSpeaking()) {
             m_animationManager->switchState(Animation::State::Idle);
         }
     }
@@ -253,6 +259,18 @@ void DigitalHuman::onWeatherRefresh()
     if (!m_lastWeatherCity.isEmpty()) {
         onWeatherRequested(m_lastWeatherCity);
     }
+}
+
+void DigitalHuman::onStartListening()
+{
+    Logger::instance()->info("DigitalHuman", "开始语音识别");
+    m_sttService->startListening();
+}
+
+void DigitalHuman::onStopListening()
+{
+    Logger::instance()->info("DigitalHuman", "停止语音识别");
+    m_sttService->stopListening();
 }
 
 void DigitalHuman::onCurrentWeatherReady(const Weather::CurrentWeather &data)
@@ -289,7 +307,7 @@ void DigitalHuman::initModules()
 {
     AppConfig *config = AppConfig::instance();
 
-    // 创建AI客户端（多态）
+    // 创建AI客户端（工厂模式 - 多态）
     m_aiClient = AIClientFactory::createClient(config->aiProvider(), this);
 
     // 创建动画管理器
@@ -315,12 +333,12 @@ void DigitalHuman::initModules()
         qwService->setApiKey(config->weatherApiKey());
     }
 
-    // 创建TTS语音合成服务
-    m_ttsService = new TTSService(this);
-    m_ttsService->setToken(config->ttsToken());
+    // 创建TTS语音合成服务（工厂模式 - 多态）
+    m_ttsProvider = TTSProviderFactory::createProvider("Suol", this);
+    m_ttsProvider->setToken(config->ttsToken());
 
     // TTS播放结束时控制动画状态
-    connect(m_ttsService, &TTSService::speechFinished, this, [this]() {
+    connect(m_ttsProvider, &TTSProvider::speechFinished, this, [this]() {
         if (m_animationManager->currentState() == Animation::State::OutputAnswer) {
             if (m_musicPlayer->playbackState() == MusicPlayer::Playing) {
                 m_animationManager->switchState(Animation::State::MusicListening);
@@ -328,6 +346,16 @@ void DigitalHuman::initModules()
                 m_animationManager->switchState(Animation::State::Idle);
             }
         }
+    });
+
+    // 创建STT语音识别服务（工厂模式 - 多态）
+    m_sttService = STTServiceFactory::createService("Mock", this);
+
+    // STT识别结果转发给用户消息处理
+    connect(m_sttService, &STTService::speechRecognized, this, [this](const QString &text) {
+        Logger::instance()->info("DigitalHuman", "语音识别结果: " + text);
+        emit speechRecognized(text);
+        onUserMessage(text);
     });
 
     // 创建Function Calling处理器
