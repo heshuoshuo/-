@@ -7,7 +7,6 @@
 #include "MessageParser.h"
 #include "MusicPlayer.h"
 #include "MusicService.h"
-#include "MockMusicService.h"
 #include "SuolMusicService.h"
 #include "MusicServiceFactory.h"
 #include "WeatherService.h"
@@ -349,7 +348,7 @@ void DigitalHuman::initModules()
     });
 
     // 创建STT语音识别服务（工厂模式 - 多态）
-    m_sttService = STTServiceFactory::createService("Mock", this);
+    m_sttService = STTServiceFactory::createService("Baidu", this);
 
     // STT识别结果转发给用户消息处理
     connect(m_sttService, &STTService::speechRecognized, this, [this](const QString &text) {

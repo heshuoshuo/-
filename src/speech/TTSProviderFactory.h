@@ -20,7 +20,7 @@ class TTSProviderFactory
 {
 public:
     /// 根据服务商名称创建TTS服务
-    /// @param provider 服务商名称（"Suol"、"Mock"）
+    /// @param provider 服务商名称（"Suol"）
     /// @param parent 父QObject
     /// @return TTS服务实例（调用方拥有所有权）
     static TTSProvider* createProvider(const QString &provider,

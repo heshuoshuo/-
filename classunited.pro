@@ -10,21 +10,19 @@ HEADERS += \
     src/core/AppConfig.h \
     src/core/ChatHistory.h \
     src/core/MessageParser.h \
-    src/core/TTSProvider.h \
-    src/core/HttpTTSProvider.h \
-    src/core/SuolTTSProvider.h \
-    src/core/MockTTSProvider.h \
-    src/core/TTSProviderFactory.h \
-    src/core/STTService.h \
-    src/core/HttpSTTService.h \
-    src/core/BaiduSTTService.h \
-    src/core/MockSTTService.h \
-    src/core/STTServiceFactory.h \
     src/core/FunctionCallHandler.h \
     src/ai/AIClient.h \
     src/ai/OpenAICompatibleClient.h \
     src/ai/DeepSeekClient.h \
     src/ai/AIClientFactory.h \
+    src/speech/TTSProvider.h \
+    src/speech/HttpTTSProvider.h \
+    src/speech/SuolTTSProvider.h \
+    src/speech/TTSProviderFactory.h \
+    src/speech/STTService.h \
+    src/speech/HttpSTTService.h \
+    src/speech/BaiduSTTService.h \
+    src/speech/STTServiceFactory.h \
     src/animation/AnimationState.h \
     src/animation/AnimationManager.h \
     src/animation/AvatarWidget.h \
@@ -39,7 +37,6 @@ HEADERS += \
     src/ui/StyleManager.h \
     src/music/MusicService.h \
     src/music/HttpMusicService.h \
-    src/music/MockMusicService.h \
     src/music/NeteaseMusicService.h \
     src/music/SuolMusicService.h \
     src/music/MusicPlayer.h \
@@ -48,7 +45,6 @@ HEADERS += \
     src/weather/WeatherService.h \
     src/weather/HttpWeatherService.h \
     src/weather/QWeatherService.h \
-    src/weather/MockWeatherService.h \
     src/weather/WeatherData.h \
     src/weather/GeoLocation.h \
     src/weather/WeatherServiceFactory.h \
@@ -62,19 +58,17 @@ SOURCES += \
     src/core/AppConfig.cpp \
     src/core/ChatHistory.cpp \
     src/core/MessageParser.cpp \
-    src/core/HttpTTSProvider.cpp \
-    src/core/SuolTTSProvider.cpp \
-    src/core/MockTTSProvider.cpp \
-    src/core/TTSProviderFactory.cpp \
-    src/core/HttpSTTService.cpp \
-    src/core/BaiduSTTService.cpp \
-    src/core/MockSTTService.cpp \
-    src/core/STTServiceFactory.cpp \
     src/core/FunctionCallHandler.cpp \
     src/ai/AIClient.cpp \
     src/ai/OpenAICompatibleClient.cpp \
     src/ai/DeepSeekClient.cpp \
     src/ai/AIClientFactory.cpp \
+    src/speech/HttpTTSProvider.cpp \
+    src/speech/SuolTTSProvider.cpp \
+    src/speech/TTSProviderFactory.cpp \
+    src/speech/HttpSTTService.cpp \
+    src/speech/BaiduSTTService.cpp \
+    src/speech/STTServiceFactory.cpp \
     src/animation/AnimationManager.cpp \
     src/animation/AvatarWidget.cpp \
     src/animation/GifResourceCache.cpp \
@@ -87,7 +81,6 @@ SOURCES += \
     src/ui/SettingsWidget.cpp \
     src/ui/StyleManager.cpp \
     src/music/HttpMusicService.cpp \
-    src/music/MockMusicService.cpp \
     src/music/NeteaseMusicService.cpp \
     src/music/SuolMusicService.cpp \
     src/music/MusicPlayer.cpp \
@@ -95,7 +88,6 @@ SOURCES += \
     src/music/MusicServiceFactory.cpp \
     src/weather/HttpWeatherService.cpp \
     src/weather/QWeatherService.cpp \
-    src/weather/MockWeatherService.cpp \
     src/weather/WeatherData.cpp \
     src/weather/GeoLocation.cpp \
     src/weather/WeatherServiceFactory.cpp \
@@ -113,6 +105,7 @@ RESOURCES += \
 # 头文件搜索路径
 INCLUDEPATH += src/core \
                src/ai \
+               src/speech \
                src/animation \
                src/ui \
                src/music \

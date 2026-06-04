@@ -20,7 +20,7 @@ class MusicServiceFactory
 {
 public:
     /// 根据服务商名称创建音乐服务
-    /// @param provider 服务商名称（"QQ"、"Mock"）
+    /// @param provider 服务商名称（"QQ"、"Netease"）
     /// @param token API认证令牌
     /// @param parent 父QObject
     /// @return 音乐服务实例（调用方拥有所有权）

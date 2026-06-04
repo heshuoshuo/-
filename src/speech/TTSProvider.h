@@ -35,7 +35,7 @@ public:
     virtual bool isSpeaking() const = 0;
 
     /// @brief 获取服务名称
-    /// @return 服务商标识（如"百度TTS"、"Mock"）
+    /// @return 服务商标识（如"百度TTS"）
     virtual QString serviceName() const = 0;
 
     // === 虚函数 - 提供默认实现 ===

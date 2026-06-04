@@ -1,7 +1,7 @@
 HEADERS += \
     $$PWD/MusicService.h \
     $$PWD/HttpMusicService.h \
-    $$PWD/MockMusicService.h \
+    $$PWD/NeteaseMusicService.h \
     $$PWD/SuolMusicService.h \
     $$PWD/MusicPlayer.h \
     $$PWD/MusicTrack.h \
@@ -9,7 +9,7 @@ HEADERS += \
 
 SOURCES += \
     $$PWD/HttpMusicService.cpp \
-    $$PWD/MockMusicService.cpp \
+    $$PWD/NeteaseMusicService.cpp \
     $$PWD/SuolMusicService.cpp \
     $$PWD/MusicPlayer.cpp \
     $$PWD/MusicTrack.cpp \

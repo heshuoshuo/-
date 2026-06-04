@@ -33,7 +33,7 @@ public:
     virtual void getPlayUrl(const QString &trackId) = 0;
 
     /// @brief 获取服务名称
-    /// @return 服务商标识（如"QQ"、"Mock"）
+    /// @return 服务商标识（如"QQ"、"Netease"）
     virtual QString serviceName() const = 0;
 
 signals:
