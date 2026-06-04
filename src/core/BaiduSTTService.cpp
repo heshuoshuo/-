@@ -24,10 +24,10 @@ QUrl BaiduSTTService::buildApiUrl()
     return QUrl("https://vop.baidu.com/server_api");
 }
 
-QList<QNetworkRequest::RawHeaderPair> BaiduSTTService::additionalHeaders() const
+QList<QPair<QByteArray, QByteArray>> BaiduSTTService::additionalHeaders() const
 {
-    QList<QNetworkRequest::RawHeaderPair> headers;
-    headers.append({"Content-Type", "application/json"});
+    QList<QPair<QByteArray, QByteArray>> headers;
+    headers.append(qMakePair(QByteArray("Content-Type"), QByteArray("application/json")));
     return headers;
 }
 

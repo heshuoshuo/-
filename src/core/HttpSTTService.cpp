@@ -98,7 +98,7 @@ bool HttpSTTService::isListening() const
     return m_listening;
 }
 
-QList<QNetworkRequest::RawHeaderPair> HttpSTTService::additionalHeaders() const
+QList<QPair<QByteArray, QByteArray>> HttpSTTService::additionalHeaders() const
 {
     return {};
 }

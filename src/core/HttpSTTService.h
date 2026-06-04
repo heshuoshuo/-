@@ -40,7 +40,7 @@ protected:
     virtual QString parseResponse(const QByteArray &responseData) = 0;
 
     /// @brief 获取请求头（子类可重写以添加自定义头）
-    virtual QList<QNetworkRequest::RawHeaderPair> additionalHeaders() const;
+    virtual QList<QPair<QByteArray, QByteArray>> additionalHeaders() const;
 
     QNetworkAccessManager *m_networkManager;
 

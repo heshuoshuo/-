@@ -27,7 +27,7 @@ public:
 protected:
     QUrl buildApiUrl() override;
     QString parseResponse(const QByteArray &responseData) override;
-    QList<QNetworkRequest::RawHeaderPair> additionalHeaders() const override;
+    QList<QPair<QByteArray, QByteArray>> additionalHeaders() const override;
 
 private:
     QString m_token;
