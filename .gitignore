@@ -1,0 +1,67 @@
+# Qt / qmake generated files
+Makefile
+Makefile.*
+.qmake.stash
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+object_script.*
+
+# Build output
+build/
+debug/
+release/
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.pdb
+*.ilk
+*.exp
+*.res
+
+# Qt Creator / IDE
+*.pro.user
+*.pro.user.*
+.qtcreator/
+.vscode/
+.idea/
+
+# clangd / cache
+.qtc_clangd/
+.cache/
+compile_commands.json
+
+# Local config, logs, and secrets
+.env
+.env.*
+*.env
+*.ini
+config.ini
+*.log
+app.log
+credentials*
+secrets*
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Claude local/session files
+.claude/settings.local.json
+.claude/worktrees/
+
+# Local build scripts with hardcoded paths
+build2.bat
+check_env.bat
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
