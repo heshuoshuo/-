@@ -20,9 +20,9 @@ class TTSServiceFactory
 {
 public:
     /// 根据服务商名称创建TTS服务
-    /// @param provider 服务商名称（"Suol"）
+    /// @param provider 服务商名称（支持 "Suol"）
     /// @param parent 父QObject
-    /// @return TTS服务实例（调用方拥有所有权）
+    /// @return TTS服务实例（调用方拥有所有权），不支持的服务商返回 nullptr
     static TTSService* createProvider(const QString &provider,
                                        QObject *parent = nullptr);
 

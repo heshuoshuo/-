@@ -6,10 +6,15 @@
 STTService* STTServiceFactory::createService(const QString &provider,
                                              QObject *parent)
 {
-    Q_UNUSED(provider);
+    STTService *service = nullptr;
 
-    STTService *service = new SuolSTTService(parent);
-    Logger::instance()->info("STTServiceFactory", "创建搜了语音识别服务");
+    if (provider == "Suol") {
+        service = new SuolSTTService(parent);
+        Logger::instance()->info("STTServiceFactory", "创建搜了语音识别服务");
+    } else {
+        Logger::instance()->warning("STTServiceFactory",
+                                   QString("不支持的STT服务商: %1").arg(provider));
+    }
 
     return service;
 }

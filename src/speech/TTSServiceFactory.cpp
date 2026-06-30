@@ -6,11 +6,15 @@
 TTSService* TTSServiceFactory::createProvider(const QString &provider,
                                                 QObject *parent)
 {
-    Q_UNUSED(provider);
+    TTSService *ttsProvider = nullptr;
 
-    // 默认使用搜了API（百度TTS）
-    TTSService *ttsProvider = new SuolTTSService(parent);
-    Logger::instance()->info("TTSServiceFactory", "创建搜了TTS服务");
+    if (provider == "Suol") {
+        ttsProvider = new SuolTTSService(parent);
+        Logger::instance()->info("TTSServiceFactory", "创建搜了TTS服务");
+    } else {
+        Logger::instance()->warning("TTSServiceFactory",
+                                   QString("不支持的TTS服务商: %1").arg(provider));
+    }
 
     return ttsProvider;
 }
