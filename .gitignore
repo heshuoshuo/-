@@ -60,6 +60,17 @@ secrets*
 build2.bat
 check_env.bat
 
+# Office files
+*.docx
+*.xlsx
+*.pptx
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# Python scripts (build tools)
+*.py
+
 # OS/editor noise
 .DS_Store
 Thumbs.db
