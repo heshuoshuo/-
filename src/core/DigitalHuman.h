@@ -17,7 +17,7 @@ class MessageParser;
 class MusicPlayer;
 class MusicService;
 class FunctionCallHandler;
-class TTSProvider;
+class TTSService;
 class STTService;
 class WeatherService;
 
@@ -89,6 +89,8 @@ signals:
     // === 语音识别相关 ===
     /// 语音识别结果就绪
     void speechRecognized(const QString &text);
+    /// 语音识别状态变化
+    void listeningStateChanged(bool listening);
 
 public slots:
     // === 对话 ===
@@ -139,7 +141,7 @@ private:
     MusicPlayer *m_musicPlayer;
     MusicService *m_musicService;
     WeatherService *m_weatherService;
-    TTSProvider *m_ttsProvider;                 ///< TTS语音合成服务（多态基类指针）
+    TTSService *m_ttsProvider;                 ///< TTS语音合成服务（多态基类指针）
     STTService *m_sttService;                   ///< STT语音识别服务（多态基类指针）
     FunctionCallHandler *m_functionCallHandler;
     bool m_speechEnabled;

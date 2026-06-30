@@ -52,8 +52,9 @@ private:
     QLineEdit *m_weatherApiKeyEdit;
     QLineEdit *m_defaultCityEdit;
 
-    // TTS配置
+    // TTS/STT配置
     QLineEdit *m_ttsTokenEdit;
+    QLineEdit *m_sttTokenEdit;
 
     // 状态
     QLabel *m_statusLabel;

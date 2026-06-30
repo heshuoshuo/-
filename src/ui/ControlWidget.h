@@ -19,18 +19,22 @@ public:
 
     /// 更新状态指示器
     void setStatusText(const QString &text);
+    void setListening(bool listening);
 
 signals:
     void clearHistoryRequested();
     void newConversationRequested();
     void speechToggled(bool enabled);
+    void listeningToggled(bool listening);
 
 private:
     void setupUi();
 
     QLabel *m_statusLabel;
     QPushButton *m_speechBtn;
+    QPushButton *m_listenBtn;
     bool m_speechEnabled;
+    bool m_listening;
 };
 
 #endif // CONTROLWIDGET_H

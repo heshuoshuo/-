@@ -1,7 +1,7 @@
-#ifndef HTTPTSPROVIDER_H
-#define HTTPTSPROVIDER_H
+#ifndef HTTPTSSERVICE_H
+#define HTTPTSSERVICE_H
 
-#include "TTSProvider.h"
+#include "TTSService.h"
 #include <QNetworkAccessManager>
 #include <QMediaPlayer>
 #include <QAudioOutput>
@@ -17,15 +17,15 @@
  * - protected成员：子类可访问网络管理器和音频播放器
  * - 模板方法模式：speak()调用buildUrl()，子类提供具体实现
  */
-class HttpTTSProvider : public TTSProvider
+class HttpTTSService : public TTSService
 {
     Q_OBJECT
 
 public:
-    explicit HttpTTSProvider(QObject *parent = nullptr);
-    ~HttpTTSProvider() override;
+    explicit HttpTTSService(QObject *parent = nullptr);
+    ~HttpTTSService() override;
 
-    // 实现TTSProvider纯虚函数
+    // 实现TTSService纯虚函数
     void speak(const QString &text) override;
     void stop() override;
     bool isSpeaking() const override;
@@ -46,4 +46,4 @@ private:
     void onPlaybackStateChanged(QMediaPlayer::PlaybackState state);
 };
 
-#endif // HTTPTSPROVIDER_H
+#endif // HTTPTSSERVICE_H

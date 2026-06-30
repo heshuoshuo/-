@@ -15,13 +15,13 @@ HEADERS += \
     src/ai/OpenAICompatibleClient.h \
     src/ai/DeepSeekClient.h \
     src/ai/AIClientFactory.h \
-    src/speech/TTSProvider.h \
-    src/speech/HttpTTSProvider.h \
-    src/speech/SuolTTSProvider.h \
-    src/speech/TTSProviderFactory.h \
+    src/speech/TTSService.h \
+    src/speech/HttpTTSService.h \
+    src/speech/SuolTTSService.h \
+    src/speech/TTSServiceFactory.h \
     src/speech/STTService.h \
     src/speech/HttpSTTService.h \
-    src/speech/BaiduSTTService.h \
+    src/speech/SuolSTTService.h \
     src/speech/STTServiceFactory.h \
     src/animation/AnimationState.h \
     src/animation/AnimationManager.h \
@@ -63,11 +63,11 @@ SOURCES += \
     src/ai/OpenAICompatibleClient.cpp \
     src/ai/DeepSeekClient.cpp \
     src/ai/AIClientFactory.cpp \
-    src/speech/HttpTTSProvider.cpp \
-    src/speech/SuolTTSProvider.cpp \
-    src/speech/TTSProviderFactory.cpp \
+    src/speech/HttpTTSService.cpp \
+    src/speech/SuolTTSService.cpp \
+    src/speech/TTSServiceFactory.cpp \
     src/speech/HttpSTTService.cpp \
-    src/speech/BaiduSTTService.cpp \
+    src/speech/SuolSTTService.cpp \
     src/speech/STTServiceFactory.cpp \
     src/animation/AnimationManager.cpp \
     src/animation/AvatarWidget.cpp \

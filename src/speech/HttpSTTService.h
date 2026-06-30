@@ -1,6 +1,5 @@
 #ifndef HTTPSTTSERVICE_H
 #define HTTPSTTSERVICE_H
-
 #include "STTService.h"
 #include <QNetworkAccessManager>
 #include <QAudioSource>
@@ -42,10 +41,16 @@ protected:
     /// @brief 获取请求头（子类可重写以添加自定义头）
     virtual QList<QPair<QByteArray, QByteArray>> additionalHeaders() const;
 
+    /// @brief 构建请求体（子类可重写，默认直接发送原始音频）
+    /// @param audioData 原始音频数据
+    /// @return 处理后的请求体（如JSON+base64）
+    virtual QByteArray buildRequestBody(const QByteArray &audioData);
+
+    virtual void sendAudioData(const QByteArray &audioData);
+
     QNetworkAccessManager *m_networkManager;
 
 private:
-    void sendAudioData(const QByteArray &audioData);
 
     QAudioSource *m_audioSource;
     QIODevice *m_audioDevice;

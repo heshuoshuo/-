@@ -35,6 +35,9 @@ void OpenAICompatibleClient::sendMessage(const QString &message)
 
     emit requestStarted();
 
+    // 清理历史中悬空的 tool_calls（没有对应 tool result 的）
+    cleanupDanglingToolCalls();
+
     // 添加用户消息到历史
     addMessageToHistory("user", message);
 
@@ -331,4 +334,36 @@ void OpenAICompatibleClient::sendToolResult(const QString &toolCallId, const QSt
         QString("发送工具结果，tool_call_id: %1").arg(toolCallId));
 
     m_networkManager->post(req, doc.toJson(QJsonDocument::Compact));
+}
+
+void OpenAICompatibleClient::cleanupDanglingToolCalls()
+{
+    // 从后往前扫描，找到最后一个 assistant tool_calls 消息
+    // 检查它后面是否有对应的 tool result，没有就删除
+    for (int i = m_messageHistory.size() - 1; i >= 0; --i) {
+        QJsonObject msg = m_messageHistory[i].toObject();
+        if (msg["role"].toString() == "assistant" && msg.contains("tool_calls")) {
+            // 这是一个 tool_calls 消息，检查后面有没有 tool result
+            bool hasResult = false;
+            QJsonArray toolCalls = msg["tool_calls"].toArray();
+            for (int j = i + 1; j < m_messageHistory.size(); ++j) {
+                QJsonObject laterMsg = m_messageHistory[j].toObject();
+                if (laterMsg["role"].toString() == "tool") {
+                    hasResult = true;
+                    break;
+                }
+                // 如果后面是 user 或 assistant（非tool），说明结果缺失
+                if (laterMsg["role"].toString() == "user" ||
+                    (laterMsg["role"].toString() == "assistant" && !laterMsg.contains("tool_calls"))) {
+                    break;
+                }
+            }
+            if (!hasResult) {
+                Logger::instance()->warning("AIClient",
+                    QString("清理悬空的 tool_calls 消息 (index: %1)").arg(i));
+                m_messageHistory.removeAt(i);
+            }
+            break; // 只检查最后一个 tool_calls
+        }
+    }
 }

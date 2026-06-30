@@ -6,6 +6,7 @@
 
 ChatWidget::ChatWidget(QWidget *parent)
     : QWidget(parent)
+    , m_isListening(false)
 {
     setupUi();
 }
@@ -51,6 +52,61 @@ void ChatWidget::onSendClicked()
 void ChatWidget::onReturnPressed()
 {
     onSendClicked();
+}
+
+void ChatWidget::onMicClicked()
+{
+    if (m_isListening) {
+        emit stopListeningRequested();
+    } else {
+        emit startListeningRequested();
+    }
+}
+
+void ChatWidget::onSpeechRecognized(const QString &text)
+{
+    if (text.isEmpty()) return;
+
+    addMessage(text, MessageType::User);
+    m_inputField->clear();
+}
+
+void ChatWidget::onListeningStateChanged(bool listening)
+{
+    m_isListening = listening;
+    if (listening) {
+        m_micButton->setStyleSheet(
+            "QPushButton {"
+            "  background-color: #e53935;"
+            "  color: white;"
+            "  border: none;"
+            "  border-radius: 18px;"
+            "  font-size: 16px;"
+            "}"
+            "QPushButton:hover {"
+            "  background-color: #c62828;"
+            "}"
+        );
+        m_micButton->setText("⏹");
+        m_micButton->setToolTip("停止语音输入");
+        m_inputField->setPlaceholderText("正在聆听...");
+    } else {
+        m_micButton->setStyleSheet(
+            "QPushButton {"
+            "  background-color: #43a047;"
+            "  color: white;"
+            "  border: none;"
+            "  border-radius: 18px;"
+            "  font-size: 16px;"
+            "}"
+            "QPushButton:hover {"
+            "  background-color: #2e7d32;"
+            "}"
+        );
+        m_micButton->setText("🎤");
+        m_micButton->setToolTip("语音输入");
+        m_inputField->setPlaceholderText("输入消息...");
+    }
 }
 
 void ChatWidget::setupUi()
@@ -118,7 +174,25 @@ void ChatWidget::setupUi()
     );
     connect(m_sendButton, &QPushButton::clicked, this, &ChatWidget::onSendClicked);
 
+    m_micButton = new QPushButton("🎤", inputArea);
+    m_micButton->setFixedSize(36, 36);
+    m_micButton->setStyleSheet(
+        "QPushButton {"
+        "  background-color: #43a047;"
+        "  color: white;"
+        "  border: none;"
+        "  border-radius: 18px;"
+        "  font-size: 16px;"
+        "}"
+        "QPushButton:hover {"
+        "  background-color: #2e7d32;"
+        "}"
+    );
+    m_micButton->setToolTip("语音输入");
+    connect(m_micButton, &QPushButton::clicked, this, &ChatWidget::onMicClicked);
+
     inputLayout->addWidget(m_inputField);
+    inputLayout->addWidget(m_micButton);
     inputLayout->addWidget(m_sendButton);
 
     mainLayout->addWidget(inputArea);

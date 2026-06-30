@@ -19,10 +19,12 @@ AppConfig::AppConfig(QObject *parent)
         m_settings->setValue("ai/baseUrl", "https://api.deepseek.com/v1");
         m_settings->setValue("ai/modelName", "deepseek-chat");
         m_settings->setValue("music/apiBaseUrl", "");
-        m_settings->setValue("music/apiToken", "306B1389EA75D573C5CC9E5721E26677");
+        m_settings->setValue("music/apiToken", "");
         m_settings->setValue("weather/apiKey", "");
         m_settings->setValue("weather/defaultCity", "北京");
-        m_settings->setValue("tts/token", "306B1389EA75D573C5CC9E5721E26677");
+        m_settings->setValue("tts/token", "");
+        m_settings->setValue("stt/provider", "Suol");
+        m_settings->setValue("stt/token", "");
         m_settings->setValue("ui/windowWidth", 1024);
         m_settings->setValue("ui/windowHeight", 768);
         m_settings->setValue("ui/lastActiveTab", 0);
@@ -110,7 +112,7 @@ void AppConfig::setMusicApiToken(const QString &token)
 
 QString AppConfig::musicApiToken() const
 {
-    return m_settings->value("music/apiToken", "306B1389EA75D573C5CC9E5721E26677").toString();
+    return m_settings->value("music/apiToken", "").toString();
 }
 
 // === 天气服务配置 ===
@@ -134,7 +136,29 @@ void AppConfig::setTtsToken(const QString &token)
 
 QString AppConfig::ttsToken() const
 {
-    return m_settings->value("tts/token", "306B1389EA75D573C5CC9E5721E26677").toString();
+    return m_settings->value("tts/token", "").toString();
+}
+
+void AppConfig::setSttProvider(const QString &provider)
+{
+    m_settings->setValue("stt/provider", provider);
+    emit configChanged("stt/provider");
+}
+
+QString AppConfig::sttProvider() const
+{
+    return m_settings->value("stt/provider", "Suol").toString();
+}
+
+void AppConfig::setSttToken(const QString &token)
+{
+    m_settings->setValue("stt/token", token);
+    emit configChanged("stt/token");
+}
+
+QString AppConfig::sttToken() const
+{
+    return m_settings->value("stt/token", "").toString();
 }
 
 void AppConfig::setWeatherDefaultCity(const QString &city)

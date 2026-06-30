@@ -12,8 +12,8 @@
 #include "WeatherService.h"
 #include "QWeatherService.h"
 #include "WeatherServiceFactory.h"
-#include "TTSProvider.h"
-#include "TTSProviderFactory.h"
+#include "TTSService.h"
+#include "TTSServiceFactory.h"
 #include "STTService.h"
 #include "STTServiceFactory.h"
 #include "FunctionCallHandler.h"
@@ -67,7 +67,7 @@ void DigitalHuman::reloadConfig()
     m_ttsProvider->setToken(config->ttsToken());
 
     // 重新配置STT（通过多态基类指针调用）
-    m_sttService->setToken(config->ttsToken());
+    m_sttService->setToken(config->sttToken());
 
     Logger::instance()->info("DigitalHuman", "配置已重新加载");
 }
@@ -333,11 +333,11 @@ void DigitalHuman::initModules()
     }
 
     // 创建TTS语音合成服务（工厂模式 - 多态）
-    m_ttsProvider = TTSProviderFactory::createProvider("Suol", this);
+    m_ttsProvider = TTSServiceFactory::createProvider("Suol", this);
     m_ttsProvider->setToken(config->ttsToken());
 
     // TTS播放结束时控制动画状态
-    connect(m_ttsProvider, &TTSProvider::speechFinished, this, [this]() {
+    connect(m_ttsProvider, &TTSService::speechFinished, this, [this]() {
         if (m_animationManager->currentState() == Animation::State::OutputAnswer) {
             if (m_musicPlayer->playbackState() == MusicPlayer::Playing) {
                 m_animationManager->switchState(Animation::State::MusicListening);
@@ -348,14 +348,21 @@ void DigitalHuman::initModules()
     });
 
     // 创建STT语音识别服务（工厂模式 - 多态）
-    m_sttService = STTServiceFactory::createService("Baidu", this);
+    m_sttService = STTServiceFactory::createService(config->sttProvider(), this);
+    m_sttService->setToken(config->sttToken());
 
     // STT识别结果转发给用户消息处理
     connect(m_sttService, &STTService::speechRecognized, this, [this](const QString &text) {
-        Logger::instance()->info("DigitalHuman", "语音识别结果: " + text);
+        Logger::instance()->info("DigitalHuman", "语音识别完成");
         emit speechRecognized(text);
         onUserMessage(text);
     });
+
+    // STT识别状态转发给UI
+    connect(m_sttService, &STTService::listeningStateChanged,
+            this, &DigitalHuman::listeningStateChanged);
+    connect(m_sttService, &STTService::errorOccurred,
+            this, &DigitalHuman::errorOccurred);
 
     // 创建Function Calling处理器
     m_functionCallHandler = new FunctionCallHandler(m_aiClient, this);

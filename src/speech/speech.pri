@@ -1,17 +1,17 @@
 HEADERS += \
-    $$PWD/TTSProvider.h \
-    $$PWD/HttpTTSProvider.h \
-    $$PWD/SuolTTSProvider.h \
-    $$PWD/TTSProviderFactory.h \
+    $$PWD/TTSService.h \
+    $$PWD/HttpTTSService.h \
+    $$PWD/SuolTTSService.h \
+    $$PWD/TTSServiceFactory.h \
     $$PWD/STTService.h \
     $$PWD/HttpSTTService.h \
-    $$PWD/BaiduSTTService.h \
+    $$PWD/SuolSTTService.h \
     $$PWD/STTServiceFactory.h
 
 SOURCES += \
-    $$PWD/HttpTTSProvider.cpp \
-    $$PWD/SuolTTSProvider.cpp \
-    $$PWD/TTSProviderFactory.cpp \
+    $$PWD/HttpTTSService.cpp \
+    $$PWD/SuolTTSService.cpp \
+    $$PWD/TTSServiceFactory.cpp \
     $$PWD/HttpSTTService.cpp \
-    $$PWD/BaiduSTTService.cpp \
+    $$PWD/SuolSTTService.cpp \
     $$PWD/STTServiceFactory.cpp

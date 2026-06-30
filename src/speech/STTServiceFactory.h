@@ -19,7 +19,7 @@ class STTServiceFactory
 {
 public:
     /// 根据服务商名称创建语音识别服务
-    /// @param provider 服务商名称（"Baidu"）
+    /// @param provider 服务商名称（"Suol"）
     /// @param parent 父QObject
     /// @return 语音识别服务实例（调用方拥有所有权）
     static STTService* createService(const QString &provider,

@@ -1,5 +1,5 @@
-#ifndef TTSPROVIDER_H
-#define TTSPROVIDER_H
+#ifndef TTSSERVICE_H
+#define TTSSERVICE_H
 
 #include <QObject>
 
@@ -14,13 +14,13 @@
  * - 虚析构函数确保正确释放资源（继承）
  * - 信号槽机制实现异步通知（封装）
  */
-class TTSProvider : public QObject
+class TTSService : public QObject
 {
     Q_OBJECT
 
 public:
-    explicit TTSProvider(QObject *parent = nullptr) : QObject(parent) {}
-    virtual ~TTSProvider() {}
+    explicit TTSService(QObject *parent = nullptr) : QObject(parent) {}
+    virtual ~TTSService() {}
 
     // === 纯虚函数 - 子类必须实现 ===
 
@@ -54,4 +54,4 @@ signals:
     void errorOccurred(const QString &error);
 };
 
-#endif // TTSPROVIDER_H
+#endif // TTSSERVICE_H

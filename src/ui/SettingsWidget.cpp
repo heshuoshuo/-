@@ -27,6 +27,7 @@ void SettingsWidget::loadSettings()
     m_defaultCityEdit->setText(config->weatherDefaultCity());
 
     m_ttsTokenEdit->setText(config->ttsToken());
+    m_sttTokenEdit->setText(config->sttToken());
 }
 
 void SettingsWidget::onSaveClicked()
@@ -45,6 +46,7 @@ void SettingsWidget::onSaveClicked()
     config->setWeatherDefaultCity(m_defaultCityEdit->text());
 
     config->setTtsToken(m_ttsTokenEdit->text());
+    config->setSttToken(m_sttTokenEdit->text());
 
     config->save();
 
@@ -177,13 +179,17 @@ QWidget* SettingsWidget::createTtsConfigTab()
     m_ttsTokenEdit->setEchoMode(QLineEdit::Password);
     m_ttsTokenEdit->setPlaceholderText("输入TTS接口认证令牌");
 
-    QLabel *hint = new QLabel("语音合成使用在线TTS API（百度/讯飞音源）。\n"
-                               "使用百度-度雨萌·邻家女孩（id=6543）。\n"
-                               "获取地址: https://api.suol.cc", tab);
+    m_sttTokenEdit = new QLineEdit(tab);
+    m_sttTokenEdit->setEchoMode(QLineEdit::Password);
+    m_sttTokenEdit->setPlaceholderText("输入语音识别接口认证令牌");
+
+    QLabel *hint = new QLabel("语音合成使用在线TTS API，语音识别使用搜了API音频转文字接口。\n"
+                               "真实Token只保存在本地配置中，不要提交到Git仓库。", tab);
     hint->setStyleSheet("color: #666; font-size: 12px;");
     hint->setWordWrap(true);
 
     layout->addRow("TTS Token:", m_ttsTokenEdit);
+    layout->addRow("STT Token:", m_sttTokenEdit);
     layout->addRow("", hint);
 
     return tab;

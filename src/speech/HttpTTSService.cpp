@@ -1,12 +1,12 @@
-#include "HttpTTSProvider.h"
+#include "HttpTTSService.h"
 #include "Logger.h"
 #include <QNetworkReply>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QUrl>
 
-HttpTTSProvider::HttpTTSProvider(QObject *parent)
-    : TTSProvider(parent)
+HttpTTSService::HttpTTSService(QObject *parent)
+    : TTSService(parent)
     , m_networkManager(new QNetworkAccessManager(this))
     , m_speaking(false)
 {
@@ -16,23 +16,23 @@ HttpTTSProvider::HttpTTSProvider(QObject *parent)
     m_player->setAudioOutput(m_audioOutput);
 
     connect(m_networkManager, &QNetworkAccessManager::finished,
-            this, &HttpTTSProvider::handleNetworkReply);
+            this, &HttpTTSService::handleNetworkReply);
     connect(m_player, &QMediaPlayer::playbackStateChanged,
-            this, &HttpTTSProvider::onPlaybackStateChanged);
+            this, &HttpTTSService::onPlaybackStateChanged);
 }
 
-HttpTTSProvider::~HttpTTSProvider()
+HttpTTSService::~HttpTTSService()
 {
 }
 
-void HttpTTSProvider::speak(const QString &text)
+void HttpTTSService::speak(const QString &text)
 {
     QString msg = text.left(500);
     msg.replace("\n", "。");
 
     QUrl url = buildUrl(msg);
     if (!url.isValid()) {
-        Logger::instance()->error("HttpTTSProvider", "无效的TTS请求URL");
+        Logger::instance()->error("HttpTTSService", "无效的TTS请求URL");
         return;
     }
 
@@ -40,23 +40,23 @@ void HttpTTSProvider::speak(const QString &text)
     m_networkManager->get(QNetworkRequest(url));
 }
 
-void HttpTTSProvider::stop()
+void HttpTTSService::stop()
 {
     m_speaking = false;
     m_player->stop();
 }
 
-bool HttpTTSProvider::isSpeaking() const
+bool HttpTTSService::isSpeaking() const
 {
     return m_speaking;
 }
 
-void HttpTTSProvider::handleNetworkReply(QNetworkReply *reply)
+void HttpTTSService::handleNetworkReply(QNetworkReply *reply)
 {
     reply->deleteLater();
 
     if (reply->error() != QNetworkReply::NoError) {
-        Logger::instance()->error("HttpTTSProvider",
+        Logger::instance()->error("HttpTTSService",
             "语音合成请求失败: " + reply->errorString());
         emit errorOccurred(reply->errorString());
         return;
@@ -67,7 +67,7 @@ void HttpTTSProvider::handleNetworkReply(QNetworkReply *reply)
 
     QJsonObject root = doc.object();
     if (root["code"].toInt() != 200) {
-        Logger::instance()->error("HttpTTSProvider",
+        Logger::instance()->error("HttpTTSService",
             "语音合成失败: " + root["msg"].toString());
         emit errorOccurred(root["msg"].toString());
         return;
@@ -81,7 +81,7 @@ void HttpTTSProvider::handleNetworkReply(QNetworkReply *reply)
     }
 }
 
-void HttpTTSProvider::onPlaybackStateChanged(QMediaPlayer::PlaybackState state)
+void HttpTTSService::onPlaybackStateChanged(QMediaPlayer::PlaybackState state)
 {
     if (state == QMediaPlayer::StoppedState && m_speaking) {
         m_speaking = false;

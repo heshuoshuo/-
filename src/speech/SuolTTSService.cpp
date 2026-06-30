@@ -1,26 +1,26 @@
-#include "SuolTTSProvider.h"
+#include "SuolTTSService.h"
 #include "Logger.h"
 #include <QUrl>
 
-SuolTTSProvider::SuolTTSProvider(QObject *parent)
-    : HttpTTSProvider(parent)
+SuolTTSService::SuolTTSService(QObject *parent)
+    : HttpTTSService(parent)
 {
 }
 
-void SuolTTSProvider::setToken(const QString &token)
+void SuolTTSService::setToken(const QString &token)
 {
     m_token = token;
 }
 
-QString SuolTTSProvider::serviceName() const
+QString SuolTTSService::serviceName() const
 {
     return "搜了TTS";
 }
 
-QUrl SuolTTSProvider::buildUrl(const QString &text)
+QUrl SuolTTSService::buildUrl(const QString &text)
 {
     if (m_token.isEmpty()) {
-        Logger::instance()->info("SuolTTSProvider", "TTS Token未设置，请在设置中配置");
+        Logger::instance()->info("SuolTTSService", "TTS Token未设置，请在设置中配置");
         return QUrl();
     }
 

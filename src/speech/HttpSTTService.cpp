@@ -103,6 +103,12 @@ QList<QPair<QByteArray, QByteArray>> HttpSTTService::additionalHeaders() const
     return {};
 }
 
+QByteArray HttpSTTService::buildRequestBody(const QByteArray &audioData)
+{
+    // 默认直接发送原始音频数据
+    return audioData;
+}
+
 void HttpSTTService::sendAudioData(const QByteArray &audioData)
 {
     QUrl url = buildApiUrl();
@@ -112,15 +118,29 @@ void HttpSTTService::sendAudioData(const QByteArray &audioData)
     }
 
     QNetworkRequest request(url);
-    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/octet-stream");
     request.setRawHeader("User-Agent", "DigitalHuman/1.0");
 
-    // 添加子类自定义的请求头
+    // 子类构建请求体（如JSON+base64）
+    QByteArray body = buildRequestBody(audioData);
+
+    // 添加子类自定义的请求头（如Content-Type: application/json）
     for (const auto &header : additionalHeaders()) {
         request.setRawHeader(header.first, header.second);
     }
 
-    QNetworkReply *reply = m_networkManager->post(request, audioData);
+    // 如果子类没设置Content-Type，默认用application/octet-stream
+    bool hasContentType = false;
+    for (const auto &header : additionalHeaders()) {
+        if (header.first.toLower() == "content-type") {
+            hasContentType = true;
+            break;
+        }
+    }
+    if (!hasContentType) {
+        request.setHeader(QNetworkRequest::ContentTypeHeader, "application/octet-stream");
+    }
+
+    QNetworkReply *reply = m_networkManager->post(request, body);
     connect(reply, &QNetworkReply::finished, this, [this, reply]() {
         reply->deleteLater();
 
@@ -133,8 +153,7 @@ void HttpSTTService::sendAudioData(const QByteArray &audioData)
 
         QString text = parseResponse(reply->readAll());
         if (!text.isEmpty()) {
-            Logger::instance()->info("HttpSTTService",
-                QString("识别结果: %1").arg(text));
+            Logger::instance()->info("HttpSTTService", "语音识别完成");
             emit speechRecognized(text);
         } else {
             emit errorOccurred("语音识别结果为空");

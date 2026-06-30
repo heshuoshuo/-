@@ -135,6 +135,16 @@ void MainWindow::setupConnections()
     connect(m_chatWidget, &ChatWidget::messageSent,
             m_digitalHuman, &DigitalHuman::onUserMessage);
 
+    // 语音输入
+    connect(m_chatWidget, &ChatWidget::startListeningRequested,
+            m_digitalHuman, &DigitalHuman::onStartListening);
+    connect(m_chatWidget, &ChatWidget::stopListeningRequested,
+            m_digitalHuman, &DigitalHuman::onStopListening);
+    connect(m_digitalHuman, &DigitalHuman::speechRecognized,
+            m_chatWidget, &ChatWidget::onSpeechRecognized);
+    connect(m_digitalHuman, &DigitalHuman::listeningStateChanged,
+            m_chatWidget, &ChatWidget::onListeningStateChanged);
+
     // AI回复显示
     connect(m_digitalHuman, &DigitalHuman::replyReady,
             m_chatWidget, [this](const QString &reply) {
@@ -145,6 +155,7 @@ void MainWindow::setupConnections()
     connect(m_digitalHuman, &DigitalHuman::errorOccurred,
             m_chatWidget, [this](const QString &error) {
         m_chatWidget->addSystemMessage("错误: " + error);
+        m_controlWidget->setListening(false);
     });
 
     // 动画状态变化
@@ -182,6 +193,16 @@ void MainWindow::setupConnections()
 
     connect(m_controlWidget, &ControlWidget::speechToggled,
             m_digitalHuman, &DigitalHuman::setSpeechEnabled);
+    connect(m_controlWidget, &ControlWidget::listeningToggled,
+            this, [this](bool listening) {
+        if (listening) {
+            m_digitalHuman->onStartListening();
+        } else {
+            m_digitalHuman->onStopListening();
+        }
+    });
+    connect(m_digitalHuman, &DigitalHuman::listeningStateChanged,
+            m_controlWidget, &ControlWidget::setListening);
 
     // 音乐播放界面
     connect(m_musicWidget, &MusicPlayerWidget::searchRequested,

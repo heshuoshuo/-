@@ -59,6 +59,9 @@ protected:
     /// 构建工具定义（Function Calling）
     QJsonArray buildToolsDefinition();
 
+    /// 清理历史中悬空的 tool_calls 消息（没有对应 tool result 的）
+    void cleanupDanglingToolCalls();
+
     QString m_apiKey;       ///< API密钥
     QString m_baseUrl;      ///< API基础URL
     QString m_model;        ///< 模型名称

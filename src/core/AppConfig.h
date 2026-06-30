@@ -47,6 +47,13 @@ public:
     void setTtsToken(const QString &token);
     QString ttsToken() const;
 
+    // === STT配置 ===
+    void setSttProvider(const QString &provider);
+    QString sttProvider() const;
+
+    void setSttToken(const QString &token);
+    QString sttToken() const;
+
     void setWeatherDefaultCity(const QString &city);
     QString weatherDefaultCity() const;
 

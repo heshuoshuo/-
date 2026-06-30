@@ -1,6 +1,6 @@
 #include "STTServiceFactory.h"
 #include "STTService.h"
-#include "BaiduSTTService.h"
+#include "SuolSTTService.h"
 #include "Logger.h"
 
 STTService* STTServiceFactory::createService(const QString &provider,
@@ -8,14 +8,13 @@ STTService* STTServiceFactory::createService(const QString &provider,
 {
     Q_UNUSED(provider);
 
-    // 默认使用百度语音识别
-    STTService *service = new BaiduSTTService(parent);
-    Logger::instance()->info("STTServiceFactory", "创建百度语音识别服务");
+    STTService *service = new SuolSTTService(parent);
+    Logger::instance()->info("STTServiceFactory", "创建搜了语音识别服务");
 
     return service;
 }
 
 QStringList STTServiceFactory::supportedProviders()
 {
-    return {"Baidu"};
+    return {"Suol"};
 }

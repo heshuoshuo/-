@@ -43,9 +43,23 @@ signals:
     /// 用户发送了消息
     void messageSent(const QString &message);
 
+    /// 请求开始语音识别
+    void startListeningRequested();
+
+    /// 请求停止语音识别
+    void stopListeningRequested();
+
+public slots:
+    /// 语音识别结果回调（将识别文本填入输入框或直接发送）
+    void onSpeechRecognized(const QString &text);
+
+    /// 语音识别状态变化
+    void onListeningStateChanged(bool listening);
+
 private slots:
     void onSendClicked();
     void onReturnPressed();
+    void onMicClicked();
 
 private:
     void setupUi();
@@ -58,6 +72,8 @@ private:
     QVBoxLayout *m_messagesLayout;
     QLineEdit *m_inputField;
     QPushButton *m_sendButton;
+    QPushButton *m_micButton;
+    bool m_isListening;
 };
 
 #endif // CHATWIDGET_H
